@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🎭 欢迎来到zgyyjti测试！</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #1e0a3c 0%, #2a0f4a 50%, #1a0833 100%);
+            font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            color: #ffffff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* 卡片通用样式 */
+        .card {
+            background: rgba(35, 15, 60, 0.65);
+            backdrop-filter: blur(12px);
+            border-radius: 36px;
+            padding: 28px 24px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 210, 150, 0.25);
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        /* 首页欢迎语 */
+        .welcome {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .welcome h1 {
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #f5e6d3, #ffd89b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .welcome p {
+            font-size: 0.9rem;
+            color: #e9d6ff;
+            line-height: 1.6;
+        }
+
+        /* 3x3 九宫格 */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+        .persona-card {
+            background: rgba(20, 10, 40, 0.7);
+            border-radius: 20px;
+            padding: 16px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid rgba(255, 200, 140, 0.3);
+        }
+        .persona-card:hover {
+            transform: translateY(-3px);
+            background: rgba(80, 50, 130, 0.6);
+            border-color: #ffbc6e;
+        }
+        .persona-emoji {
+            font-size: 2rem;
+            margin-bottom: 6px;
+        }
+        .persona-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #ffdfaa;
+        }
+        .persona-tag {
+            font-size: 0.7rem;
+            color: #c9b6ff;
+            margin-top: 4px;
+            display: none;
+        }
+
+        /* 弹窗（预览详情） */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .modal-content {
+            background: linear-gradient(145deg, #2a1550, #1f0e3a);
+            border-radius: 36px;
+            max-width: 500px;
+            width: 100%;
+            padding: 28px 24px;
+            border: 1px solid #ffbc6e;
+            box-shadow: 0 25px 40px rgba(0,0,0,0.5);
+            position: relative;
+        }
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #ffdfaa;
+        }
+        .modal-name {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #ffdfaa;
+            margin-bottom: 8px;
+        }
+        .modal-tagline {
+            font-size: 0.9rem;
+            color: #ffd194;
+            white-space: pre-line;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+        .modal-desc {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #f0e6ff;
+        }
+
+        /* 按钮 */
+        .btn {
+            background: linear-gradient(105deg, #b87cff, #8a3ffc);
+            border: none;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 500;
+            padding: 12px 28px;
+            border-radius: 48px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: block;
+            width: fit-content;
+            margin: 0 auto;
+            font-family: inherit;
+            box-shadow: 0 5px 18px rgba(100, 30, 200, 0.5);
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(105deg, #ca94ff, #9f55ff);
+        }
+
+        /* 测试页 */
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 24px;
+            padding-left: 10px;
+            border-left: 4px solid #ffbc6e;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .option {
+            background: rgba(255, 250, 240, 0.08);
+            border: 1px solid rgba(255, 200, 140, 0.35);
+            border-radius: 28px;
+            padding: 12px 18px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+        .option:hover {
+            background: rgba(200, 140, 255, 0.2);
+            border-color: #ffbc6e;
+            transform: translateX(4px);
+        }
+        .option.selected {
+            background: linear-gradient(120deg, rgba(180, 110, 250, 0.3), rgba(220, 140, 80, 0.2));
+            border-color: #ffb347;
+        }
+        .option-letter {
+            display: inline-block;
+            background: #a05eff;
+            width: 26px;
+            height: 26px;
+            line-height: 26px;
+            text-align: center;
+            border-radius: 26px;
+            margin-right: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #1e0a2e;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 28px;
+            gap: 12px;
+        }
+        .nav-btn {
+            background: rgba(230, 210, 255, 0.15);
+            border: none;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            flex: 1;
+            text-align: center;
+        }
+        .nav-btn.primary {
+            background: linear-gradient(95deg, #b26aff, #8039f0);
+        }
+        .progress {
+            background: rgba(255, 215, 170, 0.2);
+            border-radius: 20px;
+            height: 6px;
+            margin-bottom: 20px;
+        }
+        .progress-bar {
+            background: linear-gradient(90deg, #ffbc6e, #d77eff);
+            width: 0%;
+            height: 100%;
+            border-radius: 20px;
+            transition: width 0.3s;
+        }
+        .q-counter {
+            text-align: right;
+            font-size: 0.75rem;
+            color: #e2caff;
+            margin-bottom: 8px;
+        }
+        .result-card {
+            text-align: center;
+        }
+        .result-name {
+            font-size: 2rem;
+            color: #ffdfaa;
+            margin: 12px 0 8px;
+        }
+        .result-tagline {
+            color: #ffd194;
+            white-space: pre-line;
+            margin-bottom: 20px;
+        }
+        .result-desc {
+            text-align: left;
+            background: rgba(0,0,0,0.3);
+            padding: 18px;
+            border-radius: 24px;
+            line-height: 1.6;
+        }
+        .hidden {
+            display: none;
+        }
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #b595e6;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="app">
+    <!-- 首页：九宫格人格预览 -->
+    <div id="homePage">
+        <div class="card welcome">
+            <h1>🎭 欢迎来到zgyyjti测试！</h1>
+            <p>感谢剧场让我们的轨迹短暂交叠<br>行走在志同道合的路上<br>愿我们一直望着同一个月亮</p>
+        </div>
+        <div class="grid" id="personaGrid"></div>
+        <button class="btn" id="startTestBtn">👇 开始测试</button>
+        <footer>🎵 每道选择都谱写你的乐章</footer>
+    </div>
+
+    <!-- 测试页 -->
+    <div id="quizPage" class="hidden">
+        <div class="card">
+            <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+            <div class="q-counter" id="qCounter">第1 / 17题</div>
+            <div class="question-text" id="questionText"></div>
+            <div class="options" id="optionsContainer"></div>
+            <div class="nav-buttons">
+                <button class="nav-btn" id="prevBtn">◀ 上一题</button>
+                <button class="nav-btn primary" id="nextBtn">下一题 ▶</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 结果页 -->
+    <div id="resultPage" class="hidden">
+        <div class="card result-card">
+            <div class="result-name" id="resultName"></div>
+            <div class="result-tagline" id="resultTagline"></div>
+            <div class="result-desc" id="resultDesc"></div>
+            <button class="btn" id="restartBtn" style="margin-top: 20px;">🔄 重新测试</button>
+        </div>
+    </div>
+
+    <!-- 预览弹窗 -->
+    <div id="previewModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" id="closeModal">&times;</span>
+            <div class="modal-name" id="modalName"></div>
+            <div class="modal-tagline" id="modalTagline"></div>
+            <div class="modal-desc" id="modalDesc"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 人格数据（按顺序 A-I）
+    const PERSONAS_LIST = [
+        { id: "A", emoji: "🎨🌟", name: "赛修", tagline: "越过一座座大山 飞过大海\n历尽千难万险打败多少妖魔鬼怪\n只因我就是天选之人！", desc: "你身体里住着永不会熄灭的五芒星之力，你相信错过就是永远，所以每一次奔赴都全力以赴，你就是纳斯帕大陆战神！" },
+        { id: "B", emoji: "⚖️📖", name: "纳尔齐斯", tagline: "我用这安宁 迈向真理的旋梯 \n去抛离这五光十色的世界", desc: "结构的守夜人，心里的尺如圣水般不朽，不软弱也不退让。你执圣经感受光与影的交界，拆解每一处细节。并不是为了挑剔，是为了保护那个“本可以更好”的永恒向往。" },
+        { id: "C", emoji: "💜🍷", name: "矢代翼", tagline: "say “hello” to my friends abroad！", desc: "你看完好戏必须让全世界知道！语言生动顺畅如红酒滑过杯壁。你把剧场的尖叫带进生活，让没去的人也听见那里的心跳。" },
+        { id: "D", emoji: "🌸✨", name: "孔繁星", tagline: "皓月有阴晴圆缺\n人亦有悲欢无常", desc: "你走进剧场就像走进一阵风，收集阳光，洒在降落的那片风景。你不抢不争不失望，因为你知道你会在另一片天空，再与之共振。" },
+        { id: "E", emoji: "⛰️🌧️", name: "石神哲哉", tagline: "孤独的山巅 是我的信仰\n它包容着疯狂 这世间\n绝望的可笑的刹那猜想", desc: "世界在一场大雨后安静下来，你作壁上观却又感受着脚下的波谲云诡。你凝视夜空中的星辰，在心中吟唱每一段描述真理的动人乐章。" },
+        { id: "F", emoji: "💧🌪️", name: "斯乜尔加科夫", tagline: "躲进生命暗处 依然有人做着梦", desc: "每当你投入，周围的事物似乎如一缕水汽。你拥有与舞台相通的能力，不分享也并不是冷漠，而是那些感受太贵重，需不断揣摩，不忍让其直接坠落大地。而每当夜幕低垂，你自会留下泪。" },
+        { id: "G", emoji: "🎐🩸", name: "玛莎", tagline: "我多想在镜中看到自己\n或许就留下这一刻也足矣", desc: "你如海潮上的太阳光线，升起时却担心自己被遮掩。你不是没有写下自己的扉页，只是会害怕——怕自己作为风铃，却没有微风来叫醒。" },
+        { id: "H", emoji: "🔮🏡", name: "Doris", tagline: "你扯着嗓子用尽全力还是唱破音", desc: "你敲打着心里的节拍，扫视着舞台上的音符奔涌。你的失望是因为你见过更好的可能，可惜舞台从来不是天堂。“十年也教不出来”，你真的受够了，总之人和鬼怎么能呆在一起！" },
+        { id: "I", emoji: "🐱🕐", name: "陆光", tagline: "这轨迹困住我\n过去与现在纠葛无法逃脱", desc: "你任由时光拉扯，却无法让心结释放。门外灯光变暗，进退却仍无法选择。你不是优柔寡断，而是太想把每一步都走对。" }
+    ];
+
+    // 生成九宫格
+    const grid = document.getElementById('personaGrid');
+    PERSONAS_LIST.forEach(p => {
+        const div = document.createElement('div');
+        div.className = 'persona-card';
+        div.innerHTML = `
+            <div class="persona-emoji">${p.emoji}</div>
+            <div class="persona-name">${p.name}</div>
+        `;
+        div.onclick = () => showPreview(p);
+        grid.appendChild(div);
+    });
+
+    // 弹窗逻辑
+    const modal = document.getElementById('previewModal');
+    const modalName = document.getElementById('modalName');
+    const modalTagline = document.getElementById('modalTagline');
+    const modalDesc = document.getElementById('modalDesc');
+    const closeModal = document.getElementById('closeModal');
+
+    function showPreview(p) {
+        modalName.innerHTML = `${p.emoji} ${p.name}`;
+        modalTagline.innerText = p.tagline;
+        modalDesc.innerText = p.desc;
+        modal.style.display = 'flex';
+    }
+    closeModal.onclick = () => modal.style.display = 'none';
+    window.onclick = (e) => { if (e.target === modal) modal.style.display = 'none'; };
+
+    // ---------- 题库 ----------
+    const QUESTIONS = [
+        { text: "大幕拉开前的两分钟，你通常会？", options: ["看该剧的剧情介绍和编剧的话", "和朋友热烈发微信聊点别的", "安静地翻看场刊，研究卡司和曲目表", "放空大脑，准备迎接任何惊喜"] },
+        { text: "你期待已久的主演，开场后你发现他今天嗓子状态很差，高音全部回避或破音。你会？", options: ["很失望，觉得白来了，散场后和朋友疯狂吐槽", "理解演员也是人，选择关注他表演里其他好的部分", "心里默默对比之前看的其他卡司，给这版打分", "在sd时亲切的问候演员的身体如何"] },
+        { text: "你在看剧时，旁边有人一直在小声跟唱或者讨论剧情。你会？", options: ["直接转头说“请安静”", "用眼神瞪他，希望他自觉", "忍着，但观剧体验被毁了，回家发帖吐槽", "觉得没关系无所谓，不会被影响"] },
+        { text: "中场休息时，你通常？", options: ["马上和朋友分享上半场最爱的片段", "独自回味，在脑海里回放最喜欢的旋律", "翻看场刊，确认这场的演员和后续剧情", "去干点别的，随性聊聊，不深入分析"] },
+        { text: "有一部你超爱的剧，官方宣布这轮是“封箱轮”（演完就再也不演了）。你会？", options: ["立刻多买票，看尽可能多场", "虽然不舍，但觉得看过就够了，就不去了", "到处安利朋友去看，“再不看就没了”", "挑一套最喜欢的卡司，只看一次"] },
+        { text: "你提前买好票，但演出当天突然生病了。你会？", options: ["硬撑着去，不想浪费钱", "立刻出票，出不去就自行降价", "送朋友或亲人去，让他/她看", "认了，躺床上难过一整晚"] },
+        { text: "你在社交媒体上看到一个你很讨厌的剧评人，把你最爱的剧骂得一文不值。你会？", options: ["直接去评论区理论", "截图发给同好，大家一起吐槽他", "写一篇长文反驳，发在自己的账号上", "划过不看，不想给这种人流量"] },
+        { text: "你更希望音乐剧的结局是？", options: ["明确、圆满，好人得到好报", "悲壮、深刻，让你久久无法平静", "开放、模糊，留给观众解读空间", "出人意料，最好能颠覆你的预期"] },
+        { text: "你看完一部大家都在吹的“神剧”，但你自己完全get不到。你会？", options: ["怀疑自己是不是不懂欣赏", "觉得是剧被过誉了，不是我的问题", "去搜别人的好评，试图理解他们为什么喜欢", "默默标记“不喜欢”，以后避开同类型"] },
+        { text: "你喜欢的演员要演一部你不太感兴趣的剧，你会？", options: ["为了他买票去看，可以因为他买最贵的票盯人", "等口碑出来再说，不冲动消费", "只看返场里他个人的片段cut，不进剧场", "支持但买最便宜的票"] },
+        { text: "剧场里，演员互动环节突然cue到了你。你会？", options: ["立刻社恐发作，疯狂摇头拒绝", "兴奋地配合，享受这一刻", "有点慌但还是配合，心里紧张得要死", "完全不会买有互动的剧"] },
+        { text: "你发现你精心挑选的卡司组合演出“炸卡”了（演员临时更换）。你会？", options: ["立刻退票，不看这场了", "给新组合一个机会，万一也不错呢", "仔细看新的组合的评价，不轻易做决定", "继续看，但全程带着“要是xx在就好了”的心情"] },
+        { text: "看完一部非常震撼的音乐剧后，你第一件事是？", options: ["立刻写repo并发在社交媒体", "搜索相关解析、幕后故事和深度评论", "推荐给特定的朋友，并讨论最感动的点", "让它在脑海里萦绕几天，慢慢消化"] },
+        { text: "演出结束了，演员们已经谢幕离场。你走出剧场大门，看到sd处有人拿着花，有人拿着礼物，有人在练习待会要说什么。这时候你的SD状态通常是？", options: ["会主动和演员开玩笑、玩梗，气氛组担当", "会提前想好要问的问题，签完票/场刊之后，会找准时机请演员一起拍拍立得", "不太敢说话，轮到自己时默默递上场刊/票根，说一声“谢谢”，签完就极速离开，或者在旁边静静看着", "演完直接走人，不会去等sd。觉得舞台上的相遇已经足够，不需要其他的互动"] },
+        { text: "你看剧前会如何了解这部剧？", options: ["从不，我要保持百分百新鲜感", "只听宣传曲，了解一下风格", "会把原声带全部听完，熟悉每一段旋律", "看编剧/作词所写的剧目介绍和创作背景"] },
+        { text: "什么样的台词会让你最印象深刻？", options: ["幽默风趣、能引发全场大笑的台词", "充满哲理、值得抄下来的金句", "情感充沛、演员演绎得催人泪下的台词", "自然真实、像日常对话一样的台词"] },
+        { text: "你认为音乐剧最大的魅力是？", options: ["现场表演的、无法复制的生命力", "歌舞与叙事结合的综合艺术形式", "能让你短暂逃离现实，进入另一个世界", "与一群人共同体验一段故事的仪式感"] }
+    ];
+
+    const MAPPING = [
+        { A: "E", B: "C", C: "B", D: "D" }, { A: "A", B: "D", C: "B", D: "C" }, { A: "A", B: "I", C: "C", D: "D" },
+        { A: "C", B: "F", C: "E", D: "D" }, { A: "A", B: "D", C: "C", D: "E" }, { A: "A", B: "E", C: "C", D: "G" },
+        { A: "A", B: "C", C: "B", D: "D" }, { A: "D", B: "F", C: "E", D: "A" }, { A: "G", B: "B", C: "I", D: "E" },
+        { A: "A", B: "E", C: "D", D: "I" }, { A: "G", B: "A", C: "I", D: "E" }, { A: "A", B: "D", C: "E", D: "I" },
+        { A: "C", B: "E", C: "C", D: "F" }, { A: "A", B: "C", C: "G", D: "D" }, { A: "D", B: "A", C: "B", D: "E" },
+        { A: "C", B: "E", C: "F", D: "D" }, { A: "A", B: "B", C: "F", D: "C" }
+    ];
+
+    const PERSONAS_MAP = {
+        "A": PERSONAS_LIST[0], "B": PERSONAS_LIST[1], "C": PERSONAS_LIST[2], "D": PERSONAS_LIST[3],
+        "E": PERSONAS_LIST[4], "F": PERSONAS_LIST[5], "G": PERSONAS_LIST[6], "H": PERSONAS_LIST[7], "I": PERSONAS_LIST[8]
+    };
+
+    const TIE_BREAK = { "AB": "E", "AC": "I", "AD": "H", "BC": "F", "BD": "G" };
+
+    let currentIndex = 0;
+    let answers = new Array(QUESTIONS.length).fill(null);
+
+    const homePage = document.getElementById('homePage');
+    const quizPage = document.getElementById('quizPage');
+    const resultPage = document.getElementById('resultPage');
+    const questionText = document.getElementById('questionText');
+    const optionsContainer = document.getElementById('optionsContainer');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const qCounter = document.getElementById('qCounter');
+    const progressBar = document.getElementById('progressBar');
+    const startBtn = document.getElementById('startTestBtn');
+    const restartBtn = document.getElementById('restartBtn');
+
+    function renderQuestion() {
+        const q = QUESTIONS[currentIndex];
+        questionText.innerText = q.text;
+        const selected = answers[currentIndex];
+        optionsContainer.innerHTML = '';
+        const letters = ['A', 'B', 'C', 'D'];
+        q.options.forEach((opt, idx) => {
+            const letter = letters[idx];
+            const div = document.createElement('div');
+            div.className = 'option';
+            if (selected === letter) div.classList.add('selected');
+            div.innerHTML = `<span class="option-letter">${letter}</span>${opt}`;
+            div.onclick = () => selectOption(letter);
+            optionsContainer.appendChild(div);
+        });
+        qCounter.innerText = `第${currentIndex+1} / ${QUESTIONS.length}题`;
+        progressBar.style.width = `${((currentIndex+1)/QUESTIONS.length)*100}%`;
+    }
+
+    function selectOption(letter) {
+        answers[currentIndex] = letter;
+        renderQuestion();
+    }
+
+    function goPrev() { if (currentIndex > 0) { currentIndex--; renderQuestion(); } }
+    function goNext() {
+        if (!answers[currentIndex]) { alert('请先选择一个选项～'); return; }
+        if (currentIndex < QUESTIONS.length - 1) { currentIndex++; renderQuestion(); }
+        else computeResult();
+    }
+
+    function computeResult() {
+        const count = { A:0, B:0, C:0, D:0, E:0, F:0, G:0, H:0, I:0 };
+        for (let i = 0; i < answers.length; i++) {
+            const ans = answers[i];
+            if (!ans) continue;
+            const map = MAPPING[i];
+            let code = null;
+            if (ans === 'A') code = map.A;
+            else if (ans === 'B') code = map.B;
+            else if (ans === 'C') code = map.C;
+            else if (ans === 'D') code = map.D;
+            if (code) count[code]++;
+        }
+        let max = -1, top = [];
+        for (let [k, v] of Object.entries(count)) {
+            if (v > max) { max = v; top = [k]; }
+            else if (v === max) top.push(k);
+        }
+        let final = top[0];
+        if (top.length > 1) {
+            const key = top.sort().join('');
+            if (TIE_BREAK[key]) final = TIE_BREAK[key];
+        }
+        const p = PERSONAS_MAP[final];
+        document.getElementById('resultName').innerHTML = `${p.emoji} ${p.name}`;
+        document.getElementById('resultTagline').innerText = p.tagline;
+        document.getElementById('resultDesc').innerText = p.desc;
+        quizPage.classList.add('hidden');
+        resultPage.classList.remove('hidden');
+    }
+
+    function restart() {
+        answers.fill(null);
+        currentIndex = 0;
+        homePage.classList.remove('hidden');
+        resultPage.classList.add('hidden');
+        quizPage.classList.add('hidden');
+    }
+
+    startBtn.onclick = () => { homePage.classList.add('hidden'); quizPage.classList.remove('hidden'); renderQuestion(); };
+    prevBtn.onclick = goPrev;
+    nextBtn.onclick = goNext;
+    restartBtn.onclick = restart;
+</script>
+</body>
+</html>
